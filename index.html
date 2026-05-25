@@ -3,42 +3,60 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Interactive Event Floor Plan</title>
+  <title>Global Cybersecurity Forum | Interactive Venue Map</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <main class="app">
-    <header class="topbar">
-      <div>
-        <p class="eyebrow">Interactive Map</p>
-        <h1>International Cybersecurity Forum</h1>
+    <header class="hero">
+      <div class="brand">
+        <div class="brand-logo-frame">
+          <img class="brand-logo" src="assets/gcf-logo.png" alt="Global Cybersecurity Forum" />
+        </div>
+        <div class="brand-copy">
+          <p class="eyebrow">Interactive venue experience</p>
+          <h1>Explore the forum floor plan</h1>
+        </div>
       </div>
-      <button class="ghost-btn" id="resetView">Full Plan</button>
+      <button class="ghost-btn" id="resetView" type="button">Reset view</button>
     </header>
 
     <section class="layout">
       <aside class="panel">
-        <h2>Zones</h2>
+        <p class="eyebrow">Destinations</p>
+        <h2>Explore zones</h2>
         <div id="zoneList" class="zone-list"></div>
       </aside>
 
-      <section class="map-card">
-        <div class="map-frame" id="mapFrame">
-          <img src="assets/floorplan.jpg" alt="Event floor plan" class="floorplan" />
-          <div id="hotspots" class="hotspots" aria-label="Clickable floor plan zones"></div>
+      <section class="map-card" aria-label="Interactive venue map">
+        <div class="map-head">
+          <div>
+            <p class="eyebrow">Venue map</p>
+            <h2>Discover each experience</h2>
+          </div>
+          <p class="mobile-guide">Swipe the map and tap a numbered point.</p>
+        </div>
+        <div class="map-scroll" id="mapScroll">
+          <div class="map-frame" id="mapFrame">
+            <img src="assets/floorplan.jpg" alt="Aerial event floor plan with numbered destinations" class="floorplan" />
+            <div id="hotspots" class="hotspots" aria-label="Clickable floor plan zones"></div>
+          </div>
         </div>
       </section>
     </section>
   </main>
 
-  <div class="modal" id="modal" aria-hidden="true">
+  <div class="modal" id="modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="modal-backdrop" data-close></div>
-    <article class="modal-card">
-      <button class="close" data-close aria-label="Close">×</button>
+    <article class="modal-card" tabindex="-1">
+      <button class="close" data-close aria-label="Close">&times;</button>
       <div class="modal-info">
         <span id="modalNumber" class="modal-number"></span>
-        <h3 id="modalTitle"></h3>
-        <p id="modalPath"></p>
+        <div>
+          <p class="modal-kicker">Forum destination</p>
+          <h3 id="modalTitle"></h3>
+          <p id="modalPath"></p>
+        </div>
       </div>
       <img id="modalImage" src="" alt="Selected render" />
     </article>
