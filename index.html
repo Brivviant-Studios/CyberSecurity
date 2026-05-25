@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Interactive Event Floor Plan</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Interactive Map</p>
+        <h1>International Cybersecurity Forum</h1>
+      </div>
+      <button class="ghost-btn" id="resetView">Full Plan</button>
+    </header>
+
+    <section class="layout">
+      <aside class="panel">
+        <h2>Zones</h2>
+        <div id="zoneList" class="zone-list"></div>
+      </aside>
+
+      <section class="map-card">
+        <div class="map-frame" id="mapFrame">
+          <img src="assets/floorplan.jpg" alt="Event floor plan" class="floorplan" />
+          <div id="hotspots" class="hotspots" aria-label="Clickable floor plan zones"></div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <div class="modal" id="modal" aria-hidden="true">
+    <div class="modal-backdrop" data-close></div>
+    <article class="modal-card">
+      <button class="close" data-close aria-label="Close">×</button>
+      <div class="modal-info">
+        <span id="modalNumber" class="modal-number"></span>
+        <h3 id="modalTitle"></h3>
+        <p id="modalPath"></p>
+      </div>
+      <img id="modalImage" src="" alt="Selected render" />
+    </article>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
