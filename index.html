@@ -30,7 +30,7 @@
       </div>
       <div class="hero-actions">
         <p class="system-pill"><span></span> System online</p>
-        <button class="ghost-btn" id="resetView" type="button">Reset view</button>
+        <button class="ghost-btn" id="resetView" data-reset-map type="button">Reset view</button>
       </div>
     </header>
 
@@ -53,8 +53,16 @@
           </div>
           <div class="map-meta">
             <p class="live-pill"><span></span> Live navigation</p>
-            <p class="mobile-guide">Swipe the map and tap a numbered point.</p>
+            <p class="mobile-guide">Choose zoom to tap map points.</p>
           </div>
+        </div>
+        <div class="mobile-map-tools" aria-label="Map display options">
+          <span class="mobile-map-label">View</span>
+          <div class="map-view-toggle">
+            <button class="map-view-btn active" type="button" data-map-view="overview" aria-pressed="true">Full plan</button>
+            <button class="map-view-btn" type="button" data-map-view="detail" aria-pressed="false">Zoom + tap</button>
+          </div>
+          <button class="mobile-reset" data-reset-map type="button">Reset</button>
         </div>
         <div class="map-scroll" id="mapScroll">
           <div class="map-frame" id="mapFrame">

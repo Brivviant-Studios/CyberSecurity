@@ -445,6 +445,10 @@ button {
   font-size: 12px;
 }
 
+.mobile-map-tools {
+  display: none;
+}
+
 .map-scroll {
   overflow: hidden;
   border-radius: 18px;
@@ -508,14 +512,14 @@ button {
   z-index: 3;
   display: grid;
   place-items: center;
-  width: 32px;
-  height: 32px;
-  border: 2px solid rgba(244, 249, 255, 0.95);
+  width: 24px;
+  height: 24px;
+  border: 1.5px solid rgba(244, 249, 255, 0.95);
   border-radius: 50%;
   color: #050411;
   background: linear-gradient(135deg, #e9feff, var(--cyan) 44%, var(--purple-light));
-  box-shadow: 0 0 0 6px rgba(82, 211, 231, 0.16), 0 0 27px rgba(84, 212, 231, 0.62);
-  font-size: 13px;
+  box-shadow: 0 0 0 4px rgba(82, 211, 231, 0.16), 0 0 21px rgba(84, 212, 231, 0.58);
+  font-size: 10px;
   font-weight: 800;
   cursor: pointer;
   transform: translate(-50%, -50%);
@@ -524,14 +528,14 @@ button {
 
 .hotspot::before {
   position: absolute;
-  inset: -7px;
+  inset: -10px;
   content: "";
 }
 
 .hotspot:hover,
 .hotspot:focus-visible,
 .hotspot.active {
-  box-shadow: 0 0 0 7px rgba(139, 83, 224, 0.25), 0 0 32px rgba(152, 93, 246, 0.9);
+  box-shadow: 0 0 0 5px rgba(139, 83, 224, 0.25), 0 0 25px rgba(152, 93, 246, 0.86);
   outline: none;
   transform: translate(-50%, -50%) scale(1.12);
 }
@@ -800,45 +804,44 @@ button {
 
 @media (max-width: 960px) {
   .app {
-    width: min(100% - 28px, 760px);
-    padding: 10px 0 22px;
+    width: min(100% - 18px, 760px);
+    padding: 8px 0 18px;
   }
 
   .hero {
     align-items: flex-start;
     flex-direction: column;
-    gap: 12px;
-    padding: 0 3px 18px;
+    gap: 6px;
+    padding: 0 3px 12px;
+    margin-bottom: 10px;
   }
 
   .brand {
     align-items: flex-start;
     flex-direction: column;
-    gap: 3px;
+    gap: 0;
     width: 100%;
   }
 
   .brand-logo-frame {
-    width: min(400px, 100%);
+    width: min(264px, 72vw);
+    aspect-ratio: 2.46;
   }
 
   .brand-copy {
-    padding: 0 3px;
+    padding: 0 3px 2px;
   }
 
   .hero h1 {
-    font-size: clamp(23px, 5.7vw, 30px);
+    font-size: clamp(20px, 5.2vw, 25px);
   }
 
-  .ghost-btn {
-    padding: 10px 20px;
+  .hero-description {
+    display: none;
   }
 
   .hero-actions {
-    flex-direction: row;
-    align-items: center;
-    gap: 18px;
-    padding: 4px 3px 0;
+    display: none;
   }
 
   .layout {
@@ -850,7 +853,7 @@ button {
   .map-card {
     order: 1;
     width: 100%;
-    padding: 9px;
+    padding: 8px;
     border-radius: 20px;
   }
 
@@ -859,13 +862,14 @@ button {
     order: 2;
     width: 100%;
     max-height: none;
-    padding: 18px 12px 13px;
+    padding: 14px 10px 12px;
     border-radius: 20px;
     overflow: hidden;
   }
 
   .panel-status {
-    max-width: 280px;
+    max-width: none;
+    margin-bottom: 11px;
   }
 
   .panel h2 {
@@ -873,21 +877,40 @@ button {
   }
 
   .zone-list {
-    display: flex;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 8px;
-    overflow-x: auto;
-    padding-bottom: 5px;
-    scrollbar-width: none;
-    -ms-overflow-style: none;
-  }
-
-  .zone-list::-webkit-scrollbar {
-    display: none;
+    overflow: visible;
+    padding-bottom: 0;
   }
 
   .zone-item {
-    flex: 0 0 156px;
-    min-height: 50px;
+    display: grid;
+    grid-template-columns: 28px minmax(0, 1fr);
+    gap: 3px 8px;
+    min-height: 48px;
+    padding: 7px;
+  }
+
+  .zone-num {
+    grid-row: span 2;
+    flex-basis: 28px;
+    height: 28px;
+    font-size: 12px;
+  }
+
+  .zone-name {
+    align-self: center;
+    font-size: 12px;
+    line-height: 1.2;
+  }
+
+  .zone-views {
+    grid-column: 2;
+    margin: 0;
+    justify-self: start;
+    padding: 2px 5px;
+    font-size: 8px;
   }
 
   .zone-item:hover {
@@ -895,40 +918,113 @@ button {
   }
 
   .map-head {
-    align-items: end;
-    padding: 8px 8px 13px;
+    align-items: center;
+    padding: 7px 8px 9px;
   }
 
   .map-meta {
-    flex-direction: column;
-    align-items: flex-end;
+    display: none;
+  }
+
+  .mobile-map-tools {
+    display: flex;
+    align-items: center;
     gap: 7px;
+    margin: 0 7px 9px;
   }
 
-  .live-pill {
-    font-size: 9px;
+  .mobile-map-label {
+    color: var(--muted);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
   }
 
-  .mobile-guide {
-    display: block;
-    width: min(146px, 43vw);
-    text-align: right;
+  .map-view-toggle {
+    display: flex;
+    flex: 1;
+    padding: 3px;
+    border: 1px solid rgba(84, 212, 231, 0.22);
+    border-radius: 999px;
+    background: rgba(4, 8, 16, 0.6);
+  }
+
+  .map-view-btn,
+  .mobile-reset {
+    border: 0;
+    color: var(--muted);
+    background: transparent;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .map-view-btn {
+    flex: 1;
+    padding: 8px 7px;
+    border-radius: 999px;
+  }
+
+  .map-view-btn.active {
+    color: var(--text);
+    background: linear-gradient(105deg, rgba(84, 212, 231, 0.22), rgba(121, 68, 205, 0.28));
+    box-shadow: 0 0 15px rgba(84, 212, 231, 0.12);
+  }
+
+  .mobile-reset {
+    padding: 8px 0 8px 4px;
+    color: var(--cyan);
   }
 
   .map-scroll {
-    overflow-x: auto;
+    overflow-x: hidden;
     overscroll-behavior-x: contain;
     touch-action: pan-x pan-y;
   }
 
   .map-frame {
-    width: max(100%, 760px);
+    width: 100%;
+  }
+
+  .map-scroll.detail-view {
+    overflow-x: auto;
+  }
+
+  .map-scroll.detail-view .map-frame {
+    width: 660px;
   }
 
   .hotspot {
-    width: 34px;
-    height: 34px;
-    font-size: 13px;
+    width: 15px;
+    height: 15px;
+    font-size: 7px;
+    border-width: 1px;
+    box-shadow: 0 0 0 2px rgba(82, 211, 231, 0.15), 0 0 12px rgba(84, 212, 231, 0.55);
+  }
+
+  .hotspot::before {
+    inset: -4px;
+  }
+
+  .map-scroll:not(.detail-view) .hotspot {
+    pointer-events: none;
+  }
+
+  .map-scroll.detail-view .hotspot {
+    width: 22px;
+    height: 22px;
+    font-size: 9px;
+    border-width: 1.5px;
+    box-shadow: 0 0 0 4px rgba(82, 211, 231, 0.16), 0 0 20px rgba(84, 212, 231, 0.58);
+  }
+
+  .map-scroll.detail-view .hotspot::before {
+    inset: -11px;
+  }
+
+  .map-scroll:not(.detail-view) .map-hud {
+    display: none;
   }
 
   .cyber-radar {
@@ -949,34 +1045,20 @@ button {
   }
 
   .brand-logo-frame {
-    width: min(355px, 100%);
-  }
-
-  .hero-description {
-    font-size: 13px;
-  }
-
-  .hero-actions {
-    width: 100%;
-    justify-content: space-between;
-  }
-
-  .system-pill {
-    font-size: 10px;
-    letter-spacing: 0.13em;
+    width: min(236px, 68vw);
   }
 
   .map-head h2,
   .panel h2 {
-    font-size: 18px;
+    font-size: 17px;
   }
 
   .map-head {
-    gap: 10px;
+    gap: 8px;
   }
 
-  .map-frame {
-    width: 720px;
+  .map-scroll.detail-view .map-frame {
+    width: 620px;
   }
 
   .map-hud {
@@ -985,13 +1067,15 @@ button {
   }
 
   .modal {
+    align-items: flex-end;
     padding: 9px;
   }
 
   .modal-card {
     width: 100%;
-    padding: 10px;
-    border-radius: 19px;
+    max-height: calc(100dvh - 24px);
+    padding: 11px 10px max(12px, env(safe-area-inset-bottom));
+    border-radius: 22px 22px 16px 16px;
   }
 
   .modal-info {

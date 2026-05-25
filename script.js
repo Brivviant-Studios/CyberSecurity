@@ -71,18 +71,30 @@ const galleryThumbs = document.getElementById('galleryThumbs');
 const previousImage = document.getElementById('previousImage');
 const nextImage = document.getElementById('nextImage');
 const mapScroll = document.getElementById('mapScroll');
+const mapViewButtons = document.querySelectorAll('[data-map-view]');
 let lastTrigger = null;
 let activeZone = null;
 let activeImages = [];
 let activeImageIndex = 0;
 
 function mapStartPosition() {
-  if (!window.matchMedia('(max-width: 960px)').matches) return 0;
+  if (!window.matchMedia('(max-width: 960px)').matches || !mapScroll.classList.contains('detail-view')) return 0;
   return Math.min(128, mapScroll.scrollWidth - mapScroll.clientWidth);
 }
 
 function resetMapPosition(behavior) {
   mapScroll.scrollTo({ left: mapStartPosition(), top: 0, behavior });
+}
+
+function setMapView(view, behavior = 'smooth') {
+  const detailView = view === 'detail';
+  mapScroll.classList.toggle('detail-view', detailView);
+  mapViewButtons.forEach((button) => {
+    const active = button.dataset.mapView === view;
+    button.classList.toggle('active', active);
+    button.setAttribute('aria-pressed', active ? 'true' : 'false');
+  });
+  resetMapPosition(behavior);
 }
 
 function setActiveZone(zoneNumber) {
@@ -198,9 +210,15 @@ document.addEventListener('keydown', (event) => {
 previousImage.addEventListener('click', () => selectImage(activeImageIndex - 1));
 nextImage.addEventListener('click', () => selectImage(activeImageIndex + 1));
 
-document.getElementById('resetView').addEventListener('click', () => {
-  resetMapPosition('smooth');
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+mapViewButtons.forEach((button) => {
+  button.addEventListener('click', () => setMapView(button.dataset.mapView));
 });
 
-resetMapPosition('auto');
+document.querySelectorAll('[data-reset-map]').forEach((button) => {
+  button.addEventListener('click', () => {
+    resetMapPosition('smooth');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+});
+
+setMapView('overview', 'auto');
