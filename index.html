@@ -7,6 +7,15 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+  <div class="cyber-bg" aria-hidden="true">
+    <span class="cyber-circuit"></span>
+    <span class="cyber-grid"></span>
+    <span class="cyber-scan"></span>
+    <span class="cyber-radar"></span>
+    <span class="cyber-glow cyber-glow-cyan"></span>
+    <span class="cyber-glow cyber-glow-purple"></span>
+  </div>
+
   <main class="app">
     <header class="hero">
       <div class="brand">
@@ -16,15 +25,23 @@
         <div class="brand-copy">
           <p class="eyebrow">Interactive venue experience</p>
           <h1>Explore the forum floor plan</h1>
+          <p class="hero-description">A secure digital walkthrough of every forum destination.</p>
         </div>
       </div>
-      <button class="ghost-btn" id="resetView" type="button">Reset view</button>
+      <div class="hero-actions">
+        <p class="system-pill"><span></span> System online</p>
+        <button class="ghost-btn" id="resetView" type="button">Reset view</button>
+      </div>
     </header>
 
     <section class="layout">
       <aside class="panel">
         <p class="eyebrow">Destinations</p>
         <h2>Explore zones</h2>
+        <div class="panel-status">
+          <span>Navigation network</span>
+          <strong>14 nodes active</strong>
+        </div>
         <div id="zoneList" class="zone-list"></div>
       </aside>
 
@@ -34,12 +51,19 @@
             <p class="eyebrow">Venue map</p>
             <h2>Discover each experience</h2>
           </div>
-          <p class="mobile-guide">Swipe the map and tap a numbered point.</p>
+          <div class="map-meta">
+            <p class="live-pill"><span></span> Live navigation</p>
+            <p class="mobile-guide">Swipe the map and tap a numbered point.</p>
+          </div>
         </div>
         <div class="map-scroll" id="mapScroll">
           <div class="map-frame" id="mapFrame">
             <img src="assets/floorplan.jpg" alt="Aerial event floor plan with numbered destinations" class="floorplan" />
             <div id="hotspots" class="hotspots" aria-label="Clickable floor plan zones"></div>
+            <div class="map-hud" aria-hidden="true">
+              <span>GCF // SECURE GRID</span>
+              <span>NODE MAP ACTIVE</span>
+            </div>
           </div>
         </div>
       </section>
@@ -58,7 +82,15 @@
           <p id="modalPath"></p>
         </div>
       </div>
-      <img id="modalImage" src="" alt="Selected render" />
+      <div class="modal-gallery single-image" id="modalGallery">
+        <button class="gallery-nav gallery-prev" id="previousImage" type="button" aria-label="Previous image">&lsaquo;</button>
+        <div class="gallery-stage">
+          <img id="modalImage" src="" alt="Selected render" />
+          <span id="galleryCounter" class="gallery-counter"></span>
+        </div>
+        <button class="gallery-nav gallery-next" id="nextImage" type="button" aria-label="Next image">&rsaquo;</button>
+      </div>
+      <div id="galleryThumbs" class="gallery-thumbs" aria-label="Gallery images"></div>
     </article>
   </div>
 

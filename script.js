@@ -1,18 +1,60 @@
 const zones = [
-  { n: 1, name: 'Gate', x: 31.1, y: 83.6, img: 'assets/renders/01-gate.jpg' },
-  { n: 2, name: 'Flags', x: 34.7, y: 83.5, img: 'assets/renders/02-flags.jpg' },
-  { n: 3, name: 'Reception', x: 38.3, y: 80.1, img: 'assets/renders/03-reception.jpg' },
-  { n: 4, name: 'Sign', x: 43.8, y: 76.6, img: 'assets/renders/04-sign.jpg' },
-  { n: 5, name: 'Interactive Screen', x: 50.6, y: 70.6, img: 'assets/renders/05-interactive-screen.jpg' },
-  { n: 6, name: 'Hospitality', x: 48.4, y: 60.5, img: 'assets/renders/06-hospitality.jpg' },
-  { n: 7, name: 'Wide Interactive', x: 51.0, y: 55.5, img: 'assets/renders/07-wide-interactive.jpg' },
-  { n: 8, name: 'Photobooth', x: 44.7, y: 53.2, img: 'assets/renders/08-photobooth.jpg' },
-  { n: 9, name: 'Seating area', x: 43.8, y: 42.8, img: 'assets/renders/09-seating-area.jpg' },
-  { n: 10, name: 'Music Corner', x: 34.0, y: 43.2, img: 'assets/renders/10-music-corner.jpg' },
-  { n: 11, name: 'Craft Zone', x: 31.1, y: 48.5, img: 'assets/renders/11-craft-zone.jpg' },
-  { n: 12, name: 'Beit Shaar Tent', x: 74.4, y: 60.6, img: 'assets/renders/12-beit-shaar-tent.jpg' },
-  { n: 13, name: 'Stage', x: 60.1, y: 22.1, img: 'assets/renders/13-stage.jpg' },
-  { n: 14, name: 'Gala Dinner', x: 57.4, y: 42.8, img: 'assets/renders/14-gala-dinner.jpg' },
+  {
+    n: 1,
+    name: 'Gate',
+    x: 31.1,
+    y: 83.6,
+    img: 'assets/renders/final/01-gate-01.jpg',
+    images: ['assets/renders/final/01-gate-01.jpg', 'assets/renders/final/01-gate-02.jpg'],
+    thumbs: ['assets/renders/final/thumbs/01-gate-01.jpg', 'assets/renders/final/thumbs/01-gate-02.jpg'],
+  },
+  { n: 2, name: 'Flags', x: 34.7, y: 83.5, img: 'assets/renders/final/02-flags-01.jpg' },
+  { n: 3, name: 'Reception', x: 38.3, y: 80.1, img: 'assets/renders/final/03-reception-01.jpg' },
+  { n: 4, name: 'Sign', x: 43.8, y: 76.6, img: 'assets/renders/final/04-sign-01.jpg' },
+  { n: 5, name: 'Interactive Screen', x: 50.6, y: 70.6, img: 'assets/renders/final/05-interactive-screen-01.jpg' },
+  { n: 6, name: 'Hospitality', x: 48.4, y: 60.5, img: 'assets/renders/final/06-hospitality-01.jpg' },
+  { n: 7, name: 'Wide Interactive', x: 51.0, y: 55.5, img: 'assets/renders/final/07-wide-interactive-01.jpg' },
+  { n: 8, name: 'Photobooth', x: 44.7, y: 53.2, img: 'assets/renders/final/08-photobooth-01.jpg' },
+  { n: 9, name: 'Seating area', x: 43.8, y: 42.8, img: 'assets/renders/final/09-seating-area-01.jpg' },
+  { n: 10, name: 'Music Corner', x: 34.0, y: 43.2, img: 'assets/renders/final/10-music-corner-01.jpg' },
+  {
+    n: 11,
+    name: 'Craft Zone',
+    x: 31.1,
+    y: 48.5,
+    img: 'assets/renders/final/11-craft-zone-01.jpg',
+    images: [
+      'assets/renders/final/11-craft-zone-01.jpg',
+      'assets/renders/final/11-craft-zone-02.jpg',
+      'assets/renders/final/11-craft-zone-03.jpg',
+      'assets/renders/final/11-craft-zone-04.jpg',
+      'assets/renders/final/11-craft-zone-05.jpg',
+      'assets/renders/final/11-craft-zone-06.jpg',
+      'assets/renders/final/11-craft-zone-07.jpg',
+      'assets/renders/final/11-craft-zone-08.jpg',
+    ],
+    thumbs: [
+      'assets/renders/final/thumbs/11-craft-zone-01.jpg',
+      'assets/renders/final/thumbs/11-craft-zone-02.jpg',
+      'assets/renders/final/thumbs/11-craft-zone-03.jpg',
+      'assets/renders/final/thumbs/11-craft-zone-04.jpg',
+      'assets/renders/final/thumbs/11-craft-zone-05.jpg',
+      'assets/renders/final/thumbs/11-craft-zone-06.jpg',
+      'assets/renders/final/thumbs/11-craft-zone-07.jpg',
+      'assets/renders/final/thumbs/11-craft-zone-08.jpg',
+    ],
+  },
+  { n: 12, name: 'Beit Shaar Tent', x: 74.4, y: 60.6, img: 'assets/renders/final/12-beit-shaar-tent-01.jpg' },
+  { n: 13, name: 'Stage', x: 60.1, y: 22.1, img: 'assets/renders/final/13-stage-01.jpg' },
+  {
+    n: 14,
+    name: 'Gala Dinner',
+    x: 57.4,
+    y: 42.8,
+    img: 'assets/renders/final/14-gala-dinner-01.jpg',
+    images: ['assets/renders/final/14-gala-dinner-01.jpg', 'assets/renders/final/14-gala-dinner-02.jpg'],
+    thumbs: ['assets/renders/final/thumbs/14-gala-dinner-01.jpg', 'assets/renders/final/thumbs/14-gala-dinner-02.jpg'],
+  },
 ];
 
 const hotspots = document.getElementById('hotspots');
@@ -23,8 +65,16 @@ const modalTitle = document.getElementById('modalTitle');
 const modalPath = document.getElementById('modalPath');
 const modalImage = document.getElementById('modalImage');
 const modalCard = modal.querySelector('.modal-card');
+const modalGallery = document.getElementById('modalGallery');
+const galleryCounter = document.getElementById('galleryCounter');
+const galleryThumbs = document.getElementById('galleryThumbs');
+const previousImage = document.getElementById('previousImage');
+const nextImage = document.getElementById('nextImage');
 const mapScroll = document.getElementById('mapScroll');
 let lastTrigger = null;
+let activeZone = null;
+let activeImages = [];
+let activeImageIndex = 0;
 
 function mapStartPosition() {
   if (!window.matchMedia('(max-width: 960px)').matches) return 0;
@@ -43,13 +93,53 @@ function setActiveZone(zoneNumber) {
   });
 }
 
+function selectImage(index) {
+  if (!activeZone || !activeImages.length) return;
+  activeImageIndex = (index + activeImages.length) % activeImages.length;
+  const imagePath = activeImages[activeImageIndex];
+  modalImage.src = imagePath;
+  modalImage.alt = activeZone.name + ' view ' + (activeImageIndex + 1);
+  galleryCounter.textContent = (activeImageIndex + 1) + ' / ' + activeImages.length;
+
+  galleryThumbs.querySelectorAll('.gallery-thumb').forEach((button, thumbIndex) => {
+    const active = thumbIndex === activeImageIndex;
+    button.classList.toggle('active', active);
+    button.setAttribute('aria-current', active ? 'true' : 'false');
+  });
+}
+
+function prepareGallery(zone) {
+  activeZone = zone;
+  activeImages = zone.images || [zone.img];
+  const thumbnails = zone.thumbs || activeImages;
+  activeImageIndex = 0;
+  galleryThumbs.innerHTML = '';
+  modalGallery.classList.toggle('single-image', activeImages.length === 1);
+  galleryThumbs.classList.toggle('show', activeImages.length > 1);
+  modalPath.textContent = activeImages.length > 1
+    ? activeImages.length + ' render views available'
+    : 'Destination ' + zone.n + ' of ' + zones.length;
+
+  if (activeImages.length > 1) {
+    activeImages.forEach((imagePath, index) => {
+      const button = document.createElement('button');
+      button.className = 'gallery-thumb';
+      button.type = 'button';
+      button.setAttribute('aria-label', 'View image ' + (index + 1));
+      button.innerHTML = `<img src="${thumbnails[index]}" alt="" loading="lazy" decoding="async" />`;
+      button.addEventListener('click', () => selectImage(index));
+      galleryThumbs.appendChild(button);
+    });
+  }
+
+  selectImage(0);
+}
+
 function openZone(zone, trigger) {
   lastTrigger = trigger;
   modalNumber.textContent = zone.n;
   modalTitle.textContent = zone.name;
-  modalPath.textContent = 'Destination ' + zone.n + ' of ' + zones.length;
-  modalImage.src = zone.img;
-  modalImage.alt = zone.name + ' render';
+  prepareGallery(zone);
   setActiveZone(zone.n);
   modal.classList.add('show');
   modal.setAttribute('aria-hidden', 'false');
@@ -63,6 +153,9 @@ function closeModal() {
   modal.setAttribute('aria-hidden', 'true');
   document.body.classList.remove('modal-open');
   modalImage.src = '';
+  galleryThumbs.innerHTML = '';
+  activeZone = null;
+  activeImages = [];
   if (lastTrigger) lastTrigger.focus();
 }
 
@@ -84,7 +177,9 @@ zones.forEach((zone) => {
   listBtn.type = 'button';
   listBtn.dataset.zone = zone.n;
   listBtn.setAttribute('aria-pressed', 'false');
-  listBtn.innerHTML = `<span class="zone-num">${zone.n}</span><span class="zone-name">${zone.name}</span>`;
+  const imageCount = zone.images ? zone.images.length : 1;
+  const galleryBadge = imageCount > 1 ? `<span class="zone-views">${imageCount} views</span>` : '';
+  listBtn.innerHTML = `<span class="zone-num">${zone.n}</span><span class="zone-name">${zone.name}</span>${galleryBadge}`;
   listBtn.addEventListener('click', () => openZone(zone, listBtn));
   zoneList.appendChild(listBtn);
 });
@@ -95,7 +190,13 @@ document.querySelectorAll('[data-close]').forEach((element) => {
 
 document.addEventListener('keydown', (event) => {
   if (event.key === 'Escape') closeModal();
+  if (!modal.classList.contains('show') || activeImages.length < 2) return;
+  if (event.key === 'ArrowLeft') selectImage(activeImageIndex - 1);
+  if (event.key === 'ArrowRight') selectImage(activeImageIndex + 1);
 });
+
+previousImage.addEventListener('click', () => selectImage(activeImageIndex - 1));
+nextImage.addEventListener('click', () => selectImage(activeImageIndex + 1));
 
 document.getElementById('resetView').addEventListener('click', () => {
   resetMapPosition('smooth');
